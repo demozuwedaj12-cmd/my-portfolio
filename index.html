@@ -447,7 +447,7 @@
             </div>
         </section>
 
-        <!-- 6. CONTACT SECTION -->
+       <!-- 6. CONTACT SECTION -->
         <section id="contact" class="scroll-mt-28 space-y-8">
             <div class="text-center space-y-2">
                 <h2 class="text-3xl font-extrabold text-white light:text-slate-900">Get In Touch</h2>
@@ -531,23 +531,34 @@
                 </div>
 
                 <!-- Contact Form -->
-                <form onsubmit="handleFormSubmit(event)" class="glass-card p-6 rounded-2xl space-y-4">
+                <form id="contact-form" action="https://formsubmit.co/demozuwedaj12@gmail.com" method="POST" class="glass-card p-6 rounded-2xl space-y-4">
+                    <input type="hidden" name="_subject" value="New Portfolio Contact Message">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" id="contact-replyto" name="_replyto" value="">
+                    <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+
                     <div>
                         <label for="contact-name" class="block text-xs font-semibold text-slate-300 light:text-slate-700 mb-1">Your Name / Organization</label>
                         <input id="contact-name" name="name" type="text" required placeholder="Abebe Kebede / Tech Company" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 light:bg-white border border-slate-700 light:border-slate-300 text-white light:text-slate-900 text-sm focus:outline-none focus:border-brand-500">
                     </div>
+
                     <div>
                         <label for="contact-email" class="block text-xs font-semibold text-slate-300 light:text-slate-700 mb-1">Your Email</label>
                         <input id="contact-email" name="email" type="email" required placeholder="hiring@company.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 light:bg-white border border-slate-700 light:border-slate-300 text-white light:text-slate-900 text-sm focus:outline-none focus:border-brand-500">
                     </div>
+
                     <div>
                         <label for="contact-message" class="block text-xs font-semibold text-slate-300 light:text-slate-700 mb-1">Internship Details / Message</label>
                         <textarea id="contact-message" name="message" rows="4" required placeholder="Share internship role, duration, or interview details..." class="w-full px-4 py-2.5 rounded-xl bg-slate-900 light:bg-white border border-slate-700 light:border-slate-300 text-white light:text-slate-900 text-sm focus:outline-none focus:border-brand-500"></textarea>
                     </div>
-                    <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition">
-                        Continue in Email App to Send
+
+                    <button id="contact-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 disabled:opacity-60 text-white font-semibold text-sm transition">
+                        Send Message
                     </button>
-                    <p class="text-xs text-center text-slate-400 light:text-slate-600">Your email app will open with the message ready. Review it and press Send there.</p>
+
+                    <p id="contact-status" class="text-xs text-center text-slate-400 light:text-slate-600">
+                        Your message will be sent directly to my email. I will reply to the address you provide.
+                    </p>
                 </form>
             </div>
         </section>
@@ -565,31 +576,57 @@
         const iconDark = document.getElementById('theme-icon-dark');
         const iconLight = document.getElementById('theme-icon-light');
 
-        themeToggleBtn.addEventListener('click', () => {
-            document.documentElement.classList.toggle('dark');
-            document.documentElement.classList.toggle('light');
-            
-            const isDark = document.documentElement.classList.contains('dark');
-            if (isDark) {
-                iconDark.classList.remove('hidden');
-                iconLight.classList.add('hidden');
-            } else {
-                iconDark.classList.add('hidden');
-                iconLight.classList.remove('hidden');
-            }
-        });
+        if (themeToggleBtn && iconDark && iconLight) {
+            themeToggleBtn.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                document.documentElement.classList.toggle('light');
 
-        function handleFormSubmit(e) {
-            e.preventDefault();
-            const formData = new FormData(e.currentTarget);
-            const name = formData.get('name');
-            const email = formData.get('email');
-            const message = formData.get('message');
-            const subject = `Portfolio inquiry from ${name}`;
-            const body = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
+                const isDark = document.documentElement.classList.contains('dark');
+                if (isDark) {
+                    iconDark.classList.remove('hidden');
+                    iconLight.classList.add('hidden');
+                } else {
+                    iconDark.classList.add('hidden');
+                    iconLight.classList.remove('hidden');
+                }
+            });
+        }
 
-            window.location.href = `mailto:demozuwedaj12@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        // Contact Form Handler: syncs sender email to _replyto and updates button state on submit
+        const contactForm = document.getElementById('contact-form');
+        const contactEmailInput = document.getElementById('contact-email');
+        const contactReplyToInput = document.getElementById('contact-replyto');
+        const contactSubmitBtn = document.getElementById('contact-submit-btn');
+        const contactStatus = document.getElementById('contact-status');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', function (event) {
+                const senderEmail = contactEmailInput ? contactEmailInput.value.trim() : '';
+
+                if (!senderEmail) {
+                    event.preventDefault();
+                    if (contactStatus) {
+                        contactStatus.textContent = 'Please enter a valid email address before sending.';
+                    }
+                    return;
+                }
+
+                if (contactReplyToInput) {
+                    contactReplyToInput.value = senderEmail;
+                }
+
+                if (contactSubmitBtn) {
+                    contactSubmitBtn.disabled = true;
+                    contactSubmitBtn.textContent = 'Sending...';
+                }
+
+                if (contactStatus) {
+                    contactStatus.textContent = 'Sending your message...';
+                }
+            });
         }
     </script>
+</body>
+</html>
 </body>
 </html>
