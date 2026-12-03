@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demozu Portfolio — Software Engineering Internship</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                            accent: '#8b5cf6',
+                            emerald: '#10b981',
+                        },
+                        darkBg: '#0b0f17',
+                        darkCard: '#131b2e',
+                        darkBorder: '#1e293b'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            background: rgba(19, 27, 46, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .light .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #60a5fa 0%, #8b5cf6 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-darkBg text-slate-200 light:bg-slate-50 light:text-slate-800 transition-colors duration-300 relative">
+
+    <!-- Floating Navigation Bar -->
+    <header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-6xl">
+        <nav class="glass-card rounded-full px-5 py-3 flex items-center justify-between shadow-2xl">
+            <a href="#home" class="flex items-center gap-2">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-brand-500 to-brand-accent flex items-center justify-center text-white font-bold">
+                    DW
+                </div>
+                <span class="font-bold text-lg tracking-tight text-white light:text-slate-900">
+                    Demozu<span class="text-brand-500">.W</span>
+                </span>
+            </a>
+
+            <div class="hidden md:flex items-center space-x-2 text-sm font-medium">
+                <a href="#home" class="px-4 py-2 rounded-full hover:bg-white/5 transition-all">Home</a>
+                <a href="#about" class="px-4 py-2 rounded-full hover:bg-white/5 transition-all">About Me</a>
+                <a href="#skills" class="px-4 py-2 rounded-full hover:bg-white/5 transition-all">Technical Skills</a>
+                <a href="#projects" class="px-4 py-2 rounded-full hover:bg-white/5 transition-all">Projects</a>
+                <a href="#education" class="px-4 py-2 rounded-full hover:bg-white/5 transition-all">Certificates & Education</a>
+                <a href="#contact" class="px-4 py-2 rounded-full hover:bg-white/5 transition-all">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button id="theme-toggle" class="p-2.5 rounded-full hover:bg-white/10 transition-all" aria-label="Toggle Theme">
+                    <i id="theme-icon-dark" class="fa-solid fa-moon text-lg"></i>
+                    <i id="theme-icon-light" class="fa-solid fa-sun text-lg hidden text-amber-400"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="pt-28 pb-16 px-4 max-w-6xl mx-auto space-y-24">
+
+        <!-- 1. HOME SECTION -->
+        <section id="home" class="min-h-[75vh] grid grid-cols-1 lg:grid-cols-12 gap-10 items-center py-6">
+            <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>Open & Ready for Software Engineering Internship</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white light:text-slate-900">
+                    Hi, I'm <span class="gradient-text">Demozu Wedaj</span>
+                </h1>
+
+                <p class="text-slate-400 light:text-slate-600 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                    4th-Year Software Engineering Student at Mekdela Amba University seeking a hands-on <strong class="text-white light:text-slate-900">Software Engineering Internship</strong> in Android/Java, full-stack web development, backend systems, or applied software engineering.
+                </p>
+
+                <div class="flex flex-wrap justify-center lg:justify-start gap-4">
+                    <a href="#projects" class="px-6 py-3 rounded-full bg-gradient-to-r from-brand-500 to-brand-accent text-white font-semibold text-sm shadow-lg shadow-brand-500/25">
+                        View GitHub Projects
+                    </a>
+                    <a href="#contact" class="px-6 py-3 rounded-full glass-card hover:bg-white/10 font-semibold text-sm border border-slate-700">
+                        Invite for Internship
+                    </a>
+                </div>
+            </div>
+
+            <!-- Profile Photo Card -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="relative w-72 sm:w-80">
+                    <div class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-brand-600 to-brand-accent blur-2xl opacity-40"></div>
+                    <div class="relative glass-card rounded-3xl p-5 border border-white/10 shadow-2xl space-y-4 text-center">
+                        <div class="w-48 h-48 sm:w-56 sm:h-56 mx-auto rounded-2xl bg-slate-900 border-2 border-brand-500/40 overflow-hidden shadow-xl">
+                            <img src="images/profile.jpg" alt="Demozu Wedaj" class="w-full h-full object-cover object-top">
+                        </div>
+                        <div>
+                            <h2 class="text-lg font-bold text-white light:text-slate-900">Demozu Wedaj</h2>
+                            <p class="text-xs text-brand-400 font-mono">4th-Year Software Engineering</p>
+                        </div>
+                        <div class="flex flex-wrap justify-center gap-2 text-xs font-mono">
+                            <span class="px-2.5 py-1 rounded bg-brand-500/10 text-brand-400">Java (Android)</span>
+                            <span class="px-2.5 py-1 rounded bg-brand-accent/10 text-brand-accent">PHP & JS</span>
+                            <span class="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400">C, Python & MySQL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT ME SECTION (INTERNSHIP-FOCUSED) -->
+        <section id="about" class="scroll-mt-28 space-y-8">
+            <div class="text-center space-y-2">
+                <h2 class="text-3xl font-extrabold text-white light:text-slate-900">About Me</h2>
+                <div class="w-12 h-1 bg-brand-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Detailed Bio Text -->
+                <div class="lg:col-span-7 glass-card p-6 sm:p-8 rounded-2xl space-y-5 text-slate-300 light:text-slate-700 leading-relaxed">
+                    <h3 class="text-2xl font-bold text-white light:text-slate-900 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-user-tie text-brand-400"></i>
+                        <span>Why I'm Ready for an Internship</span>
+                    </h3>
+                    <p>
+                        My name is <strong class="text-white light:text-slate-900">Demozu Wedaj</strong>. I am a 4th-year Software Engineering student under the 5-year modular program at <strong class="text-brand-400">Mekdela Amba University</strong>, actively looking to join an engineering team where I can contribute real code, learn production workflows, and grow as a software developer.
+                    </p>
+                    <p>
+                        I bring solid academic and hands-on experience in <strong class="text-white light:text-slate-900">Java (Android & Advanced Java), C/C++, JavaScript, PHP, Python, and MySQL</strong>, alongside core software engineering practices including Object-Oriented Design (OOP), Data Structures & Algorithms, Database Management Systems (DBMS), Operating Systems, and the Software Development Life Cycle (SDLC).
+                    </p>
+                    <p>
+                        <strong class="text-white light:text-slate-900">Adaptability & Resourceful Problem Solving:</strong> I have developed strong self-direction and technical resilience by building mobile/Java, web, algorithmic, and Colab-based ML projects even under tight hardware and resource constraints. In team settings—such as collaborating on <code class="text-brand-400">AI_Project</code> and leading project documentation in Group 5—I focus on clear communication, clean code structure, and meeting deliverables on time.
+                    </p>
+                    <p>
+                        <strong class="text-white light:text-slate-900">Target Internship Tracks:</strong> Android & Java Application Development, Full-Stack Web Development, Backend & Database Engineering, and Software Systems/Algorithms.
+                    </p>
+                </div>
+
+                <!-- Internship Value Cards -->
+                <div class="lg:col-span-5 flex flex-col justify-between gap-4">
+                    <div class="glass-card p-6 rounded-2xl border border-slate-800 space-y-2">
+                        <div class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center text-xl mb-2">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white light:text-slate-900">Fast Learner & Team Player</h4>
+                        <p class="text-xs text-slate-400 light:text-slate-600">Quick to adapt to new frameworks, team conventions, Git workflows, and mentor feedback in real engineering environments.</p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-2xl border border-slate-800 space-y-2">
+                        <div class="w-10 h-10 rounded-xl bg-brand-accent/20 text-brand-accent flex items-center justify-center text-xl mb-2">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white light:text-slate-900">Practical Build Experience</h4>
+                        <p class="text-xs text-slate-400 light:text-slate-600">Experienced building student & attendance systems, Smart Hospital Management System, CPU scheduling simulations, and Colab AI prototypes.</p>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-2xl border border-slate-800 space-y-2">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl mb-2">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white light:text-slate-900">Mentorship & Community Spirit</h4>
+                        <p class="text-xs text-slate-400 light:text-slate-600">Passionate about sharing technical knowledge—including plans to tutor 9th and 10th-grade students in educational technology.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. TECHNICAL SKILLS SECTION -->
+        <section id="skills" class="scroll-mt-28 space-y-8">
+            <div class="text-center space-y-2">
+                <h2 class="text-3xl font-extrabold text-white light:text-slate-900">Technical Skills</h2>
+                <div class="w-12 h-1 bg-brand-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Programming Languages -->
+                <div class="glass-card p-6 rounded-2xl space-y-4">
+                    <h3 class="font-bold text-lg text-white light:text-slate-900 border-b border-slate-700 pb-2">Languages</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex justify-between bg-slate-900/50 light:bg-slate-100 p-2.5 rounded-xl"><span>Java (Android & Advanced Java)</span> <span class="text-brand-400 font-mono">Android & Core</span></li>
+                        <li class="flex justify-between bg-slate-900/50 light:bg-slate-100 p-2.5 rounded-xl"><span>C / C++</span> <span class="text-brand-400 font-mono">Systems & Algo</span></li>
+                        <li class="flex justify-between bg-slate-900/50 light:bg-slate-100 p-2.5 rounded-xl"><span>JavaScript</span> <span class="text-brand-400 font-mono">Proficient</span></li>
+                        <li class="flex justify-between bg-slate-900/50 light:bg-slate-100 p-2.5 rounded-xl"><span>PHP</span> <span class="text-brand-400 font-mono">Full-Stack</span></li>
+                        <li class="flex justify-between bg-slate-900/50 light:bg-slate-100 p-2.5 rounded-xl"><span>Python & HTML/CSS</span> <span class="text-brand-400 font-mono">ML & Web</span></li>
+                    </ul>
+                </div>
+
+                <!-- Tools & DB -->
+                <div class="glass-card p-6 rounded-2xl space-y-4">
+                    <h3 class="font-bold text-lg text-white light:text-slate-900 border-b border-slate-700 pb-2">Tools & Databases</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex justify-between bg-slate-900/50 light:bg-slate-100 p-2.5 rounded-xl"><span>MySQL</span> <span class="text-brand-accent font-mono">Relational DB</span></li>
+                        <li class="flex justify-between bg-slate-900/50 light:bg-slate-100 p-2.5 rounded-xl"><span>Git & GitHub</span> <span class="text-brand-accent font-mono">Version Control</span></li>
+                        <li class="flex justify-between bg-slate-900/50 light:bg-slate-100 p-2.5 rounded-xl"><span>VS Code</span> <span class="text-brand-accent font-mono">IDE</span></li>
+                        <li class="flex justify-between bg-slate-900/50 light:bg-slate-100 p-2.5 rounded-xl"><span>Google Colab</span> <span class="text-brand-accent font-mono">Cloud ML</span></li>
+                    </ul>
+                </div>
+
+                <!-- CS Concepts -->
+                <div class="glass-card p-6 rounded-2xl space-y-4">
+                    <h3 class="font-bold text-lg text-white light:text-slate-900 border-b border-slate-700 pb-2">CS Fundamentals</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex justify-between bg-slate-900/50 light:bg-slate-100 p-2.5 rounded-xl"><span>OOP & Data Structures</span> <span class="text-emerald-400 font-mono">Core</span></li>
+                        <li class="flex justify-between bg-slate-900/50 light:bg-slate-100 p-2.5 rounded-xl"><span>OS & Scheduling</span> <span class="text-emerald-400 font-mono">Concepts</span></li>
+                        <li class="flex justify-between bg-slate-900/50 light:bg-slate-100 p-2.5 rounded-xl"><span>SDLC & Architecture</span> <span class="text-emerald-400 font-mono">Methodology</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. FEATURED PROJECTS SECTION -->
+        <section id="projects" class="scroll-mt-28 space-y-8">
+            <div class="text-center space-y-2">
+                <h2 class="text-3xl font-extrabold text-white light:text-slate-900">Featured Projects</h2>
+                <div class="w-12 h-1 bg-brand-500 mx-auto rounded-full"></div>
+                <p class="text-sm text-slate-400 light:text-slate-600 max-w-2xl mx-auto">
+                    Selected software engineering, Android/Java, C++, web, and Colab ML projects, plus upcoming work.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 1. Student Attendance System -->
+                <div class="glass-card p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono px-2.5 py-1 rounded bg-brand-500/15 text-brand-400">Java • Android</span>
+                            <i class="fa-brands fa-github text-slate-400 text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white light:text-slate-900">Student Attendance System</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 light:text-slate-600">
+                            Application for tracking and managing student attendance records with structured software design.
+                        </p>
+                    </div>
+                    <a href="https://github.com/demozuwedaj12-cmd/StudentAttendanceSystem" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">
+                        <span>Open on GitHub</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <!-- 2. Student Management System (OOP) -->
+                <div class="glass-card p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono px-2.5 py-1 rounded bg-brand-500/15 text-brand-400">OOP • Management System</span>
+                            <i class="fa-brands fa-github text-slate-400 text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white light:text-slate-900">Student Management System (OOP)</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 light:text-slate-600">
+                            Object-Oriented student management system organizing student records and core academic workflows.
+                        </p>
+                    </div>
+                    <a href="https://github.com/demozuwedaj12-cmd/Student-Management-System" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">
+                        <span>Open on GitHub</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <!-- 3. Smart Hospital Management System -->
+                <div class="glass-card p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono px-2.5 py-1 rounded bg-cyan-500/15 text-cyan-400">Full-Stack System</span>
+                            <i class="fa-brands fa-github text-slate-400 text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white light:text-slate-900">Smart Hospital Management System</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 light:text-slate-600">
+                            Role-based healthcare management system built with structured database and application workflows.
+                        </p>
+                    </div>
+                    <a href="https://github.com/demozuwedaj12-cmd/aaabb" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">
+                        <span>Open on GitHub</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <!-- 4. Advanced Java & Java Practice (aaabb) -->
+                <div class="glass-card p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono px-2.5 py-1 rounded bg-brand-accent/15 text-brand-accent">Advanced Java • Android</span>
+                            <i class="fa-brands fa-github text-slate-400 text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white light:text-slate-900">Advanced Java & Practice (aaabb)</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 light:text-slate-600">
+                            Advanced Java programming and Android-focused Java practice repository (<code class="text-brand-400">aaabb</code>) covering core logic and problem solving.
+                        </p>
+                    </div>
+                    <a href="https://github.com/demozuwedaj12-cmd/aaabb" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">
+                        <span>Open on GitHub</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <!-- 5. Round-Robin CPU Scheduler -->
+                <div class="glass-card p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono px-2.5 py-1 rounded bg-brand-accent/15 text-brand-accent">C / OS Algorithms</span>
+                            <i class="fa-brands fa-github text-slate-400 text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white light:text-slate-900">Round-Robin CPU Scheduler</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 light:text-slate-600">
+                            Operating system process scheduling implementation using time-quantum allocation in C.
+                        </p>
+                    </div>
+                    <a href="https://github.com/demozuwedaj12-cmd/roun-robin-schedul" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">
+                        <span>Open on GitHub</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <!-- 6. AI Project (Google Colab) -->
+                <div class="glass-card p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-400">AI • Google Colab</span>
+                            <i class="fa-brands fa-github text-slate-400 text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white light:text-slate-900">AI Project (Colab)</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 light:text-slate-600">
+                            Collaborative artificial intelligence & machine learning project developed and run in Google Colab.
+                        </p>
+                    </div>
+                    <a href="https://github.com/bewket1549-cyber/AI_Project" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+                        <span>Open AI_Project Link</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <!-- 7. Software Documentation -->
+                <div class="glass-card p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono px-2.5 py-1 rounded bg-amber-500/15 text-amber-400">SDLC & Architecture</span>
+                            <i class="fa-brands fa-github text-slate-400 text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white light:text-slate-900">Project Documentation</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 light:text-slate-600">
+                            Software engineering project documentation, system analysis, and structured technical specifications.
+                        </p>
+                    </div>
+                    <a href="https://github.com/demozuwedaj12-cmd/Documentation" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">
+                        <span>Open on GitHub</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <!-- 8. Calculator App (Java) -->
+                <div class="glass-card p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono px-2.5 py-1 rounded bg-brand-500/15 text-brand-400">Java</span>
+                            <i class="fa-brands fa-github text-slate-400 text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white light:text-slate-900">Calculator App (Java)</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 light:text-slate-600">
+                            Java calculation application implementing logic handling and interactive operation flows.
+                        </p>
+                    </div>
+                    <a href="https://github.com/demozuwedaj12-cmd/ColculaterAppK.java" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">
+                        <span>Open on GitHub</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <!-- 9. Future / Upcoming Projects Slot -->
+                <div class="glass-card p-6 rounded-2xl border border-dashed border-brand-500/40 flex flex-col justify-between space-y-4 md:col-span-2 lg:col-span-1">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono px-2.5 py-1 rounded bg-purple-500/15 text-purple-400">Future Projects</span>
+                            <i class="fa-solid fa-rocket text-brand-400 text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white light:text-slate-900">Upcoming & Future Work</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 light:text-slate-600">
+                            Additional Android/Java, C++, web, and Colab ML projects are in progress and will be added here as they are published.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="https://github.com/demozuwedaj12-cmd" target="_blank" rel="noopener" class="inline-flex items-center gap-2 py-2 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition">
+                            <i class="fa-brands fa-github"></i>
+                            <span>All Repos</span>
+                        </a>
+                        <a href="#contact" class="inline-flex items-center gap-2 py-2 px-3.5 rounded-xl border border-brand-500/40 text-brand-400 hover:bg-brand-500/10 text-xs font-semibold transition">
+                            <span>Internship</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CERTIFICATES & EDUCATION SECTION -->
+        <section id="education" class="scroll-mt-28 space-y-8">
+            <div class="text-center space-y-2">
+                <h2 class="text-3xl font-extrabold text-white light:text-slate-900">Education & Certificates</h2>
+                <div class="w-12 h-1 bg-brand-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="space-y-4">
+                <div class="glass-card p-6 rounded-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-white light:text-slate-900">B.Sc. in Software Engineering</h3>
+                        <p class="text-sm text-slate-400 light:text-slate-600">Mekdela Amba University — 5-Year Modular Curriculum (Currently 4th Year)</p>
+                    </div>
+                    <span class="px-3 py-1 bg-brand-500/20 text-brand-400 text-xs rounded-full font-mono">In Progress</span>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-white light:text-slate-900">Software Project Management & Structural Analysis</h3>
+                        <p class="text-sm text-slate-400 light:text-slate-600">Group 5 Enterprise Software Design & Documentation Deliverable</p>
+                    </div>
+                    <span class="px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs rounded-full font-mono">Completed</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CONTACT SECTION -->
+        <section id="contact" class="scroll-mt-28 space-y-8">
+            <div class="text-center space-y-2">
+                <h2 class="text-3xl font-extrabold text-white light:text-slate-900">Get In Touch</h2>
+                <div class="w-12 h-1 bg-brand-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Contact Channels -->
+                <div class="space-y-4">
+                    <!-- Phone -->
+                    <div class="glass-card p-4 rounded-xl flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-emerald-400 text-lg"></i>
+                            <div>
+                                <div class="text-xs text-slate-400">Phone</div>
+                                <a href="tel:0915498430" class="font-bold text-white light:text-slate-900">0915498430</a>
+                            </div>
+                        </div>
+                        <a href="tel:0915498430" class="px-3 py-1.5 bg-emerald-500/20 text-emerald-400 rounded-lg text-xs font-semibold">Call</a>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="glass-card p-4 rounded-xl flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-brand-400 text-lg"></i>
+                            <div>
+                                <div class="text-xs text-slate-400">Email</div>
+                                <a href="mailto:demozuwedaj12@gmail.com" class="font-bold text-white light:text-slate-900 text-xs sm:text-sm">demozuwedaj12@gmail.com</a>
+                            </div>
+                        </div>
+                        <a href="mailto:demozuwedaj12@gmail.com" class="px-3 py-1.5 bg-brand-500/20 text-brand-400 rounded-lg text-xs font-semibold">Send</a>
+                    </div>
+
+                    <!-- GitHub -->
+                    <div class="glass-card p-4 rounded-xl flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-brands fa-github text-purple-400 text-lg"></i>
+                            <div>
+                                <div class="text-xs text-slate-400">GitHub</div>
+                                <div class="font-bold text-white light:text-slate-900">demozuwedaj12-cmd</div>
+                            </div>
+                        </div>
+                        <a href="https://github.com/demozuwedaj12-cmd" target="_blank" rel="noopener" class="px-3 py-1.5 bg-purple-500/20 text-purple-400 rounded-lg text-xs font-semibold">Visit</a>
+                    </div>
+
+                    <!-- Telegram -->
+                    <div class="glass-card p-4 rounded-xl flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-brands fa-telegram text-sky-400 text-lg"></i>
+                            <div>
+                                <div class="text-xs text-slate-400">Telegram</div>
+                                <div class="font-bold text-white light:text-slate-900">Weda#@$$ d@$$w</div>
+                            </div>
+                        </div>
+                        <a href="https://t.me/Weda_d_w" target="_blank" rel="noopener" class="px-3 py-1.5 bg-sky-500/20 text-sky-400 rounded-lg text-xs font-semibold">Open</a>
+                    </div>
+
+                    <!-- YouTube -->
+                    <div class="glass-card p-4 rounded-xl flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-brands fa-youtube text-red-500 text-lg"></i>
+                            <div>
+                                <div class="text-xs text-slate-400">YouTube</div>
+                                <div class="font-bold text-white light:text-slate-900">@DemozuWedaj</div>
+                            </div>
+                        </div>
+                        <a href="https://youtube.com/@DemozuWedaj" target="_blank" rel="noopener" class="px-3 py-1.5 bg-red-500/20 text-red-400 rounded-lg text-xs font-semibold">View</a>
+                    </div>
+
+                    <!-- Facebook -->
+                    <div class="glass-card p-4 rounded-xl flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-brands fa-facebook text-blue-500 text-lg"></i>
+                            <div>
+                                <div class="text-xs text-slate-400">Facebook</div>
+                                <div class="font-bold text-white light:text-slate-900">Demozu Wedaj</div>
+                            </div>
+                        </div>
+                        <a href="https://facebook.com" target="_blank" rel="noopener" class="px-3 py-1.5 bg-blue-500/20 text-blue-400 rounded-lg text-xs font-semibold">Connect</a>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <form onsubmit="handleFormSubmit(event)" class="glass-card p-6 rounded-2xl space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 light:text-slate-700 mb-1">Your Name / Organization</label>
+                        <input type="text" required placeholder="Abebe Kebede / Tech Company" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 light:bg-white border border-slate-700 light:border-slate-300 text-white light:text-slate-900 text-sm focus:outline-none focus:border-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 light:text-slate-700 mb-1">Your Email</label>
+                        <input type="email" required placeholder="hiring@company.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 light:bg-white border border-slate-700 light:border-slate-300 text-white light:text-slate-900 text-sm focus:outline-none focus:border-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 light:text-slate-700 mb-1">Internship Details / Message</label>
+                        <textarea rows="4" required placeholder="Share internship role, duration, or interview details..." class="w-full px-4 py-2.5 rounded-xl bg-slate-900 light:bg-white border border-slate-700 light:border-slate-300 text-white light:text-slate-900 text-sm focus:outline-none focus:border-brand-500"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition">
+                        Send Internship Inquiry
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-6 border-t border-slate-800 text-center text-xs text-slate-500">
+        <p>© 2026 Demozu Wedaj. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const iconDark = document.getElementById('theme-icon-dark');
+        const iconLight = document.getElementById('theme-icon-light');
+
+        themeToggleBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            document.documentElement.classList.toggle('light');
+            
+            const isDark = document.documentElement.classList.contains('dark');
+            if (isDark) {
+                iconDark.classList.remove('hidden');
+                iconLight.classList.add('hidden');
+            } else {
+                iconDark.classList.add('hidden');
+                iconLight.classList.remove('hidden');
+            }
+        });
+
+        // Form Submit
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert('Thank you! Your internship message has been noted.');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
